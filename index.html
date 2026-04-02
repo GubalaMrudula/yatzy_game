@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yatzy — Game Dev</title>
+    <style>
+      *,
+      *::before,
+      *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #0d0d1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+      #game-container { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <!--
+      Inline module: auto-starts the game for the standalone html5-game dev server.
+      This block is only loaded when index.html is opened directly (port 3001).
+      The react-app calls createGame() itself via its GameCanvas component (Phase 7).
+    -->
+    <script type="module">
+      import { createGame } from '/src/main.ts';
+      createGame({
+        containerId: 'game-container',
+        skinId: 'default',
+        difficulty: 'easy',
+        mode: 'vs-ai',
+      });
+    </script>
+  </body>
+</html>

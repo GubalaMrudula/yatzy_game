@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // Extends shared strict settings from the monorepo root
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Path aliases — mirrors the alias in vite.config.ts so IDE and bundler stay in sync.
+    // TypeScript 6 deprecated 'baseUrl'; paths now use explicit './' relative form.
+    "paths": {
+      "@game/*": ["./src/*"]
+    },
+    // Include Vite and Vitest ambient types so import.meta.env and test globals are typed
+    "types": ["vite/client", "vitest/globals"]
+  },
+  "include": ["src"],
+  // vite.config.ts uses Node APIs so it gets its own tsconfig (composite project ref)
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

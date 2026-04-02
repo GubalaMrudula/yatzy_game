@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    // vite.config.ts runs in a Node environment, not the browser
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    // composite: true is required for TypeScript project references
+    "composite": true
+  },
+  "include": ["vite.config.ts"]
+}
